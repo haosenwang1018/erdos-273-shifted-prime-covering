@@ -40,7 +40,9 @@ flowchart TD
     NS --> NS1["NS1_DISTORTION [BLOCKED_MATH]: Trap (1 mod 2) hits 0.167% outside, 42.2% inside (sum conservation)"]
     NS --> NS2["NS2_CARTESIAN_BOX [PARTIAL]: P<=53 in <5MB RAM, but pure greedy stalls at 0.44% (K\\{2}) and 8.45% (K\\{2,3,6})"]
     NS --> NS2B["NS2B_CRT_MDD [PARTIAL]: 10^11x compression! Reached P=53 (Q=2.3e22 = 3M PB) in 450MB RAM (163s), dens=5.99%"]
-    NS --> NS4["NS4_MDD_WITH_SA_OR_STRUCTURED [OPEN]: Combine CRT-MDD compression with non-greedy alignment / implosion"]
+    NS --> NS4A["NS4A_MDD_MIN_NZ [BLOCKED_MATH]: Reached P=71 (Q=10^31) in 90MB RAM (109s), but min-branch wastes small mods (dens=10.24%)"]
+    NS --> NS4B["NS4B_RESAMP_GREEDY [BLOCKED_MATH]: Zero-overfit greedy up to P<=200 (6,288 mods, sum=2.5258) still leaves 0.925% uncovered"]
+    NS --> NS5["NS5_ALGEBRAIC_ALIGN [OPEN]: Non-greedy algebraic / multi-prime aligned construction beating e^(-c * sum 1/k) law"]
 ```
 
 ---
@@ -59,8 +61,10 @@ flowchart TD
 | `CHOI_GROUPING` | OR-child | `BLOCKED_MATH` | All $p \in [17, 200]$ kill only `1` class mod `2,520` and `74` classes mod `21,621,600` | `SUMMARY_273.md` |
 | `NS1_DISTORTION` | OR-child | `BLOCKED_MATH` | Weighted trap on $Q_{13}$: `(1 mod 2)` gets `0.167%` outside, `42.2%` inside; `(1 mod 6)` gets `3.95%` outside, `68.4%` inside | `test_ns1_distortion.cpp` |
 | `NS2_CARTESIAN_BOX` | OR-child | `PARTIAL` | Broke memory wall (`P <= 53`, `< 5 MB` RAM), but greedy stalls at `0.44%` on $\mathcal{K} \setminus \{2\}$ and `8.45%` on $\mathcal{K} \setminus \{2, 3, 6\}$ | `box_sieve.cpp` |
-| `NS2B_CRT_MDD` | OR-child | `PARTIAL` | **10¹¹× compression over flat bitsets:** Reached $P = 53$ ($Q_{53} = 2.3 \times 10^{22}$, 3M PB bitset) in 4.6M live MDD nodes (~450 MB RAM, 163s on M4 Pro), `dens = 5.99%` (`K\{2,3,6}`); pure forward greedy decays as $\sim C/\ln P$ | `mdd_sieve.cpp` |
-| `NS4_MDD_WITH_SA_OR_STRUCTURED` | OR-child | `OPEN` | Needs non-greedy alignment / structured multi-prime covering inside MDD or a new algebraic construction | — |
+| `NS2B_CRT_MDD` | OR-child | `PARTIAL` | **10¹¹× compression over flat bitsets:** Reached $P = 53$ ($Q_{53} = 2.3 \times 10^{22}$, 3M PB bitset) in 4.6M live MDD nodes (~450 MB RAM, 163s on M4 Pro), `dens = 5.99%` (`K\{2,3,6}`) | `mdd_sieve.cpp` |
+| `NS4A_MDD_MIN_NZ` | OR-child | `BLOCKED_MATH` | Annihilation-first (`min_nz`) MDD reached $P = 71$ ($Q_{71} \approx 10^{31}$, 7,776 mods) in 79K–999K live nodes (109s), but min-branch selection wastes small moduli (`dens = 10.24%`) | `mdd_sieve.cpp` |
+| `NS4B_RESAMP_GREEDY` | OR-child | `BLOCKED_MATH` | Zero-overfit rejection-resampled exact greedy: $P \le 71, k \le 50\text{K}$ (`2,251` mods, $\sum 1/k = 2.1642$) $\to$ `1.8126%`; $P \le 200, k \le 100\text{K}$ (`6,288` mods, $\sum 1/k = 2.5258$) $\to$ **`0.9250%`**. Proves greedy obeys $\delta \approx C e^{-c \sum 1/k}$ (needs $\sum 1/k \approx 4.0$, i.e., $X \approx 10^{20}$ for `< 0.05%`) | `test_resamp_greedy.cpp` |
+| `NS5_ALGEBRAIC_ALIGN` | OR-child | `OPEN` | Requires a non-greedy algebraic/structured construction that beats the random-like $e^{-c \sum 1/k}$ decay law | — |
 
 ---
 
