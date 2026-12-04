@@ -64,6 +64,8 @@ flowchart TD
 | `NS2B_CRT_MDD` | OR-child | `PARTIAL` | **10¹¹× compression over flat bitsets:** Reached $P = 53$ ($Q_{53} = 2.3 \times 10^{22}$, 3M PB bitset) in 4.6M live MDD nodes (~450 MB RAM, 163s on M4 Pro), `dens = 5.99%` (`K\{2,3,6}`) | `mdd_sieve.cpp` |
 | `NS4A_MDD_MIN_NZ` | OR-child | `BLOCKED_MATH` | Annihilation-first (`min_nz`) MDD reached $P = 71$ ($Q_{71} \approx 10^{31}$, 7,776 mods) in 79K–999K live nodes (109s), but min-branch selection wastes small moduli (`dens = 10.24%`) | `mdd_sieve.cpp` |
 | `NS4B_RESAMP_GREEDY` | OR-child | `BLOCKED_MATH` | Zero-overfit rejection-resampled exact greedy: $P \le 71, k \le 50\text{K}$ (`2,251` mods, $\sum 1/k = 2.1642$) $\to$ `1.8126%`; $P \le 200, k \le 100\text{K}$ (`6,288` mods, $\sum 1/k = 2.5258$) $\to$ **`0.9250%`**. Proves greedy obeys $\delta \approx C e^{-c \sum 1/k}$ (needs $\sum 1/k \approx 4.0$, i.e., $X \approx 10^{20}$ for `< 0.05%`) | `test_resamp_greedy.cpp` |
+| `NS5_STRATIFIED_CASCADE` | OR-child | `BLOCKED_MATH` | Prime-by-prime disjoint strata $M \in \{5, 9, 8, 7, 11, 13, 17, 19, 23\}$: $\delta = 0.3274$ at $P = 23$ (slower than greedy) | `test_stratified.cpp` |
+| `NEW_OBSTRUCTION_BBMST_SP` | OR-child | `PARTIAL` | Exact prime-stage reciprocal weight $S_p(\mathcal{K} \setminus \{2,3,6\}) = \sum_{P^+(k)=p} 1/k$ measured for $p \le 59$ ($k \le 5\text{M}$): $p \cdot S_p \in [1.23, 2.52]$ ($O(1)$ because $1/\log(2k+1)$ cancels Mertens' $\log p$). Sits right above the trivial $p \cdot S_p < 1$ non-existence threshold; sharper $2,3,5$-adic BBMST distortion bound needed to prove non-existence | inline scan |
 | `NS5_ALGEBRAIC_ALIGN` | OR-child | `OPEN` | Requires a non-greedy algebraic/structured construction that beats the random-like $e^{-c \sum 1/k}$ decay law | — |
 
 ---
