@@ -1,5 +1,7 @@
 # Erdős Problem #273: Exact Solution to the $p \ge 7$ Shifted-Prime Covering System ($\mathcal{K} \setminus \{2\}$)
 
+**Author:** Haosen Wang (王昊森)
+
 This repository contains an **explicit, 100%-verified finite covering system of $\mathbb{Z}$** with distinct moduli $k_i \ge 3$ such that every $p_i = 2k_i + 1 \ge 7$ is prime, together with a 30-modulus cover of $\mathbb{Z}$ inside $\mathcal{K}$ and a quantitative audit of the remaining gap to full Erdős Problem #273.
 
 ## Problem Context & Scope
