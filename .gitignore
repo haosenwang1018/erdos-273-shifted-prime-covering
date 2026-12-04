@@ -1,0 +1,5 @@
+verify_k2_exact
+adaptive_k2
+*.o
+.DS_Store
+__pycache__/
